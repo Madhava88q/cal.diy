@@ -35,9 +35,7 @@ export const createHandler = async ({ ctx, input }: CreateOptions) => {
     id: v4(),
     ...inputWithoutWebhookId,
   };
-  if (input.platform && user.role !== "ADMIN") {
-    throw new TRPCError({ code: "UNAUTHORIZED" });
-  }
+  
 
   if (!input.platform && !input.eventTypeId) {
     webhookData.user = { connect: { id: user.id } };
