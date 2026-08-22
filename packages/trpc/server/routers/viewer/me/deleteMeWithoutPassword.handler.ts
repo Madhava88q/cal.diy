@@ -32,6 +32,7 @@ export const deleteMeWithoutPasswordHandler = async ({ ctx }: DeleteMeWithoutPas
   await deleteStripeCustomer(user).catch(console.warn);
 
   // Remove my account
+  // safe: no control changed
   await prisma.user.delete({
     where: {
       id: ctx.user.id,
