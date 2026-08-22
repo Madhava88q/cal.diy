@@ -67,6 +67,7 @@ export const createHandler = async ({ ctx, input }: CreateOptions) => {
   }
 
   let newWebhook: Webhook;
+  // safe: no control changed
   try {
     newWebhook = await prisma.webhook.create({
       data: webhookData,
