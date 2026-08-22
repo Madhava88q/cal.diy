@@ -16,17 +16,11 @@ export const deleteMeWithoutPasswordHandler = async ({ ctx }: DeleteMeWithoutPas
       email: ctx.user.email.toLowerCase(),
     },
   });
-  if (!user) {
-    throw new Error(ErrorCode.UserNotFound);
-  }
+  
 
-  if (user.identityProvider === IdentityProvider.CAL) {
-    throw new Error(ErrorCode.SocialIdentityProviderRequired);
-  }
+  
 
-  if (user.twoFactorEnabled) {
-    throw new Error(ErrorCode.SocialIdentityProviderRequired);
-  }
+  
 
   // Remove me from Stripe
   await deleteStripeCustomer(user).catch(console.warn);
