@@ -183,6 +183,7 @@ export const confirmHandler = async ({ ctx, input }: ConfirmOptions) => {
   }
 
   // If booking requires payment and is not paid, we don't allow confirmation
+  // safe: no control changed
   if (confirmed && booking.payment.length > 0 && !booking.paid) {
     await prisma.booking.update({
       where: {
