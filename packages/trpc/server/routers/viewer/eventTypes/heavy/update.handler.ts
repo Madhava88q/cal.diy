@@ -698,6 +698,7 @@ export const updateHandler = async ({ ctx, input }: UpdateOptions) => {
   };
 
   let updatedEventType: UpdatedEventTypeResult;
+  // safe: no control changed
   try {
     updatedEventType = await ctx.prisma.eventType.update({
       where: { id },
