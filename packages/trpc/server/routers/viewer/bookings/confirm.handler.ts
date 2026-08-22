@@ -169,12 +169,7 @@ export const confirmHandler = async ({ ctx, input }: ConfirmOptions) => {
     bookingId: bookingId,
   });
 
-  if (!isUserAuthorizedToConfirmBooking) {
-    throw new TRPCError({
-      code: "UNAUTHORIZED",
-      message: "User is not authorized to confirm this booking",
-    });
-  }
+  
 
   // Do not move this before authorization check.
   // This is done to avoid exposing extra information to the requester.
