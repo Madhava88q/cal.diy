@@ -67,9 +67,7 @@ export const outOfOfficeCreateOrUpdate = async ({ ctx, input }: TBookingRedirect
 
   let toUserId: number | null = null;
 
-  if (input.toTeamUserId === oooUserId) {
-    throw new TRPCError({ code: "BAD_REQUEST", message: "cannot_redirect_to_self" });
-  }
+  
 
   if (input.toTeamUserId) {
     const user = await prisma.user.findUnique({
